@@ -30,12 +30,16 @@ public:
     //Draws layer if this feature is on
     static bool draw(hwc_context_t *ctx, hwc_layer_list_t *list);
     //Receives data from hwc
-    static void setStats(int yuvCount, int yuvLayerIndex, bool isYuvLayerSkip);
+    static void setStats(int yuvCount, int yuvLayerIndex, bool isYuvLayerSkip,
+            int ccLayerIndex);
+    //resets values
+    static void reset();
 private:
     //Choose an appropriate overlay state based on conditions
     static void chooseState(hwc_context_t *ctx);
-    //Configures overlay
-    static bool configure(hwc_context_t *ctx, hwc_layer_t *layer);
+    //Configures overlay for video prim and ext
+    static bool configure(hwc_context_t *ctx, hwc_layer_t *yuvlayer,
+            hwc_layer_t *ccLayer);
     //Marks layer flags if this feature is used
     static void markFlags(hwc_layer_t *layer);
     //returns yuv count
@@ -48,20 +52,30 @@ private:
     //Index of YUV layer, relevant only if count is 1
     static int sYuvLayerIndex;
     //Flags if a yuv layer is animating or below something that is animating
-    static bool sIsLayerSkip;
+    static bool sIsYuvLayerSkip;
+    //Holds the closed caption layer index, -1 by default
+    static int sCCLayerIndex;
     //Flags if this feature is on.
     static bool sIsModeOn;
 };
 
 inline void VideoOverlay::setStats(int yuvCount, int yuvLayerIndex,
-        bool isYuvLayerSkip) {
+        bool isYuvLayerSkip, int ccLayerIndex) {
     sYuvCount = yuvCount;
     sYuvLayerIndex = yuvLayerIndex;
-    sIsLayerSkip = isYuvLayerSkip;
+    sIsYuvLayerSkip = isYuvLayerSkip;
+    sCCLayerIndex = ccLayerIndex;
 }
 
 inline int VideoOverlay::getYuvCount() { return sYuvCount; }
-
+inline void VideoOverlay::reset() {
+    sYuvCount = 0;
+    sYuvLayerIndex = -1;
+    sIsYuvLayerSkip = false;
+    sCCLayerIndex = -1;
+    sIsModeOn = false;
+    sState = ovutils::OV_CLOSED;
+}
 }; //namespace qhwc
 
 #endif //HWC_VIDEO_H
