@@ -29,11 +29,21 @@
 
 namespace sde {
 
+class HWHDMIInterface;
+class HWInfoInterface;
+
 class DisplayHDMI : public DisplayBase {
  public:
-  DisplayHDMI(DisplayEventHandler *event_handler, HWInterface *hw_intf, CompManager *comp_manager,
+  DisplayHDMI(DisplayEventHandler *event_handler, HWInfoInterface *hw_info_intf,
+              BufferSyncHandler *buffer_sync_handler, CompManager *comp_manager,
               OfflineCtrl *offline_ctrl);
+  virtual DisplayError Init();
+  virtual DisplayError Deinit();
   virtual int GetBestConfig();
+
+ private:
+  HWHDMIInterface *hw_hdmi_intf_;
+  HWInfoInterface *hw_info_intf_;
 };
 
 }  // namespace sde

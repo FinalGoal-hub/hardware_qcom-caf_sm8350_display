@@ -27,15 +27,18 @@
 
 #include <utils/locker.h>
 #include <utils/debug.h>
-
-#include "hw_interface.h"
+#include <core/display_interface.h>
 
 namespace sde {
+
+class HWRotatorInterface;
+class BufferSyncHandler;
+struct HWLayers;
 
 class OfflineCtrl {
  public:
   OfflineCtrl();
-  DisplayError Init(HWInterface *hw_intf, HWResourceInfo hw_res_info);
+  DisplayError Init(BufferSyncHandler *buffer_sync_handler);
   DisplayError Deinit();
   DisplayError RegisterDisplay(DisplayType type, Handle *display_ctx);
   void UnregisterDisplay(Handle display_ctx);
@@ -54,8 +57,8 @@ class OfflineCtrl {
   DisplayError CloseRotatorSession(HWLayers *hw_layers);
   bool IsRotationRequired(HWLayers *hw_layers);
 
-  HWInterface *hw_intf_;
-  Handle hw_rotator_device_;
+  HWRotatorInterface *hw_rotator_intf_;
+  bool hw_rotator_present_;
 };
 
 }  // namespace sde

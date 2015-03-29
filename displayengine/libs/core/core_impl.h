@@ -37,6 +37,8 @@
 
 namespace sde {
 
+class HWInfoInterface;
+
 class CoreImpl : public CoreInterface {
  public:
   // This class implements display core interface revision 1.0.
@@ -62,9 +64,10 @@ class CoreImpl : public CoreInterface {
   CoreEventHandler *event_handler_;
   BufferAllocator *buffer_allocator_;
   BufferSyncHandler *buffer_sync_handler_;
-  HWInterface *hw_intf_;
+  HWResourceInfo *hw_resource_;
   CompManager comp_mgr_;
   OfflineCtrl offline_ctrl_;
+  HWInfoInterface *hw_info_intf_;
 };
 
 }  // namespace sde
