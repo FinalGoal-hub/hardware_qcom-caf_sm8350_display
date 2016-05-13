@@ -1,6 +1,7 @@
 LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 include $(LOCAL_PATH)/../../../common.mk
+ifeq ($(use_hwc2),false)
 
 LOCAL_MODULE                  := hwcomposer.$(TARGET_BOARD_PLATFORM)
 LOCAL_MODULE_RELATIVE_PATH    := hw
@@ -30,3 +31,4 @@ LOCAL_SRC_FILES               := hwc_session.cpp \
                                  cpuhint.cpp
 
 include $(BUILD_SHARED_LIBRARY)
+endif
