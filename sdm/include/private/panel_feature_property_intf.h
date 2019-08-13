@@ -34,6 +34,10 @@ namespace sdm {
 
 /* enumeration of all panel feature related properties */
 enum PanelFeaturePropertyID {
+  kPanelFeatureDsppIndex,
+  kPanelFeatureDsppSPRInfo,
+  kPanelFeatureDsppDemuraInfo,
+  kPanelFeatureDsppRCInfo,
   kPanelFeatureSPRInitCfg,
   kPanelFeatureSPRPackType,
   kPanelFeatureDemuraInitCfg,
